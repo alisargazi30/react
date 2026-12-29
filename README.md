@@ -7,7 +7,7 @@
 ├── index.html                    صفحه اصلی Vite
 ├── package.json                  وابستگی‌ها و اسکریپت‌ها (React 18 + Vite)
 ├── vite.config.js
-├── dist/                         نسخه ساخته‌شده (قابل اجرا بدون نصب)
+├── docs/                         خروجی build (همین پوشه روی GitHub Pages منتشر می‌شود)
 └── src/
     ├── main.jsx                  نقطه شروع برنامه
     ├── App.jsx                   داده محصول‌ها و استفاده از کامپوننت‌ها
@@ -28,8 +28,9 @@ npm run dev
 سپس آدرسی که Vite نشان می‌دهد (معمولاً `http://localhost:5173`) را باز کنید.
 
 برای ساخت نسخه نهایی: `npm run build` و برای دیدن آن: `npm run preview`.
-پوشه `dist` از قبل ساخته شده است؛ فایل `dist/index.html` را می‌توانید مستقیم هم در
-مرورگر باز کنید (مسیرها نسبی هستند).
+خروجی build داخل پوشه `docs` ساخته می‌شود (نه `dist`) تا بتوان آن را مستقیم با
+GitHub Pages منتشر کرد؛ فایل `docs/index.html` را می‌توانید مستقیم هم در مرورگر باز
+کنید، چون مسیرها نسبی هستند.
 
 ## آنچه در تمرین خواسته شده بود
 
@@ -69,3 +70,39 @@ npm run dev
 | بسته | `rgb(235, 236, 241)` | بدون چرخش | صفر | `6px` |
 
 مدت transition برابر `0.3s` و تعداد کامپوننت‌های `Product` برابر ۴ است.
+
+## انتشار روی GitHub و GitHub Pages
+
+پروژه از قبل یک مخزن گیت با اولین کامیت است و خروجی build هم در پوشه `docs` قرار دارد.
+
+**۱) ساخت مخزن خالی در گیت‌هاب**
+
+در [github.com/new](https://github.com/new) یک مخزن **خالی** بسازید
+(مثلاً `react-accordion-menu`) و گزینه‌های Add README و gitignore و license را
+تیک **نزنید**.
+
+**۲) اتصال و فرستادن کد**
+
+```bash
+git remote add origin https://github.com/<نام-کاربری>/react-accordion-menu.git
+git push -u origin main
+```
+
+**۳) فعال کردن GitHub Pages**
+
+در صفحه مخزن: `Settings` ← `Pages` ← در بخش Source گزینه
+**Deploy from a branch** و سپس شاخه `main` و پوشه `/docs` را انتخاب و Save کنید.
+بعد از یکی دو دقیقه، آدرس دمو آماده است:
+
+```
+https://<نام-کاربری>.github.io/react-accordion-menu/
+```
+
+**۴) هر بار که کد را تغییر دادید**
+
+```bash
+npm run build
+git add -A
+git commit -m "<توضیح تغییر>"
+git push
+```
