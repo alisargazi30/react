@@ -1,0 +1,122 @@
+/* ======================================================
+   استایل کامپوننت آکاردئون
+   مدت همه انیمیشن‌ها: ۰٫۳ ثانیه
+   ====================================================== */
+
+.accordion {
+  --duration: 0.3s;
+
+  width: 100%;
+  border: 1px solid #d8dbe2;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-radius var(--duration) ease;
+}
+
+/* ---------------- header ---------------- */
+.accordion__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border: none;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+
+  /* رنگ header و گوشه‌های آن با transition تغییر می‌کنند */
+  background: #ebecf1;
+  color: #2b2b2b;
+  border-radius: 6px;
+  transition: background-color var(--duration) ease, color var(--duration) ease,
+    border-radius var(--duration) ease;
+}
+
+/* حالت باز: رنگ header آبی و گوشه‌های پایینِ آن صاف می‌شود */
+.accordion.open .accordion__header {
+  background: #558ef3;
+  color: #ffffff;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.accordion__title {
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+/* ---------------- آیکن سمت چپ ---------------- */
+.accordion__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* چرخش ۱۸۰ درجه‌ای آیکن با هر بار کلیک */
+  transform: rotate(0deg);
+  transition: transform var(--duration) ease;
+}
+
+.accordion.open .accordion__icon {
+  transform: rotate(180deg);
+}
+
+/* ---------------- بدنه (content) ---------------- */
+.accordion__content {
+  display: grid;
+  grid-template-rows: 1fr;          /* باز */
+  background: #ffffff;
+
+  /* جمع و باز شدن محتوا با همان ۰٫۳ ثانیه */
+  transition: grid-template-rows var(--duration) ease,
+    opacity var(--duration) ease, border-radius var(--duration) ease;
+  opacity: 1;
+}
+
+.accordion.closed .accordion__content {
+  grid-template-rows: 0fr;          /* بسته */
+  opacity: 0;
+}
+
+.accordion__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  transition: padding var(--duration) ease;
+}
+
+.accordion.open .accordion__inner {
+  padding: 14px;
+}
+
+/* ---------------- تغییر border-radius قسمت پایین ----------------
+   در حالت بسته، گوشه‌های پایین المان گرد است و در حالت باز صاف می‌شود. */
+.accordion.closed {
+  border-radius: 6px;
+}
+
+.accordion.open {
+  border-radius: 6px 6px 2px 2px;
+}
+
+/* ---------------- چیدمان محصول‌ها ---------------- */
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
